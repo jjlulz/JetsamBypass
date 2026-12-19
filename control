@@ -1,0 +1,9 @@
+Package: com.jjlulz.magicbrawljetsam
+Name: MagicBrawlJetsam
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Automatically raises the Jetsam memory limit to 850 MB for Magic Brawl on iOS 12.
+Maintainer: jjlulz
+Author: jjlulz
+Section: Tweaks
+Depends: mobilesubstrate, com.kramerapps.jetsamctl, firmware (>= 12.0), firmware (<= 12.5.8)
