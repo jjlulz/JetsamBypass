@@ -24,6 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh repo clone theos/theos $HOME/theos -- --recursive
+          rm -rf $HOME/theos/sdks
           gh repo clone theos/sdks $HOME/theos/sdks -- --depth 1
 
       - name: Build tweak and root helper
