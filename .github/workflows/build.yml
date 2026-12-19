@@ -1,1 +1,39 @@
-echo im pooping
+name: Build MagicBrawlJetsam
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies (ldid, dpkg, xz)
+        run: |
+          brew install ldid dpkg xz
+
+      - name: Set up Theos & iOS 12 SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh repo clone theos/theos $HOME/theos -- --recursive
+          rm -rf $HOME/theos/sdks
+          gh repo clone theos/sdks $HOME/theos/sdks -- --depth 1
+
+      - name: Build tweak and root helper
+        run: |
+          export THEOS=$HOME/theos
+          make clean package FINALPACKAGE=1
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MagicBrawlJetsam-deb
+          path: packages/*.deb
