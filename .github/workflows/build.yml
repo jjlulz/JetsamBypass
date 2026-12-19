@@ -19,11 +19,10 @@ jobs:
         run: |
           brew install ldid dpkg xz
 
-      - name: Set up Theos & iOS 12 SDK
+            - name: Set up Theos & iOS 12 SDK
         run: |
-          git clone --recursive https://github.com/theos/sdks.git $HOME/theos
-          mkdir -p $HOME/theos/sdks
-          curl -sL https://github.com | tar -xz --strip-components=1 -C $HOME/theos/sdks
+          gh repo clone theos/theos $HOME/theos -- --recursive
+          gh repo clone theos/sdks $HOME/theos/sdks -- --depth 1
 
       - name: Build tweak and root helper
         env:
