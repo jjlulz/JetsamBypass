@@ -21,7 +21,7 @@ jobs:
 
       - name: Set up Theos & iOS 12 SDK
         run: |
-          git clone --recursive https://github.com $HOME/theos
+          git clone --recursive https://github.com/theos/sdks.git $HOME/theos
           mkdir -p $HOME/theos/sdks
           curl -sL https://github.com | tar -xz --strip-components=1 -C $HOME/theos/sdks
 
