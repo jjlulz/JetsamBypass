@@ -20,6 +20,8 @@ jobs:
           brew install ldid dpkg xz
 
       - name: Set up Theos & iOS 12 SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh repo clone theos/theos $HOME/theos -- --recursive
           gh repo clone theos/sdks $HOME/theos/sdks -- --depth 1
