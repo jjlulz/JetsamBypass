@@ -1,0 +1,38 @@
+name: Build MagicBrawlJetsam
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies (ldid, dpkg, xz)
+        run: |
+          brew install ldid dpkg xz
+
+      - name: Set up Theos & iOS 12 SDK
+        run: |
+          git clone --recursive https://github.com $HOME/theos
+          mkdir -p $HOME/theos/sdks
+          curl -sL https://github.com | tar -xz --strip-components=1 -C $HOME/theos/sdks
+
+      - name: Build tweak and root helper
+        env:
+          THEOS: ${{ env.HOME }}/theos
+        run: |
+          make clean package FINALPACKAGE=1
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MagicBrawlJetsam-deb
+          path: packages/*.deb
